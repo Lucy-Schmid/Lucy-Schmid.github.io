@@ -1,9 +1,0 @@
-Feature set,Horizon (months),Model,CV RMSE,Best parameters,MAE,RMSE,R2
-Multivariate — with Japan index,1,SVR,103243.93877502429,"{'svr__C': 10.0, 'svr__epsilon': 0.1}",75543.92129740222,94991.35261893709,-1.720415241602947
-Multivariate — with Japan index,3,SVR,103232.28589931951,"{'svr__C': 10.0, 'svr__epsilon': 0.1}",75050.19444671526,94599.21195400505,-1.6980009170279367
-Multivariate — with Japan index,6,Gradient Boosting,94851.64489675392,"{'gradientboostingregressor__learning_rate': 0.01, 'gradientboostingregressor__max_depth': 1, 'gradientboostingregressor__n_estimators': 100}",81797.95009182283,88472.15416977585,-1.5257857385930778
-Multivariate — with Japan index,12,Gradient Boosting,99622.92847163056,"{'gradientboostingregressor__learning_rate': 0.01, 'gradientboostingregressor__max_depth': 3, 'gradientboostingregressor__n_estimators': 50}",42216.11989682067,52112.00015590166,-0.15524247907597677
-Multivariate — without Japan index,1,Gradient Boosting,78739.60873021388,"{'gradientboostingregressor__learning_rate': 0.05, 'gradientboostingregressor__max_depth': 2, 'gradientboostingregressor__n_estimators': 150}",63256.37891551292,76730.59642524605,-0.7750238946627868
-Multivariate — without Japan index,3,SVR,103242.04298735142,"{'svr__C': 10.0, 'svr__epsilon': 1.0}",75048.98373717151,94597.893105838,-1.6979256895775792
-Multivariate — without Japan index,6,Gradient Boosting,94626.10964811809,"{'gradientboostingregressor__learning_rate': 0.01, 'gradientboostingregressor__max_depth': 1, 'gradientboostingregressor__n_estimators': 100}",78537.13038877491,85525.76356365441,-1.3603544413592745
-Multivariate — without Japan index,12,Gradient Boosting,100808.13315230011,"{'gradientboostingregressor__learning_rate': 0.01, 'gradientboostingregressor__max_depth': 1, 'gradientboostingregressor__n_estimators': 50}",47898.91638329059,54400.48471176828,-0.25893469780471867
