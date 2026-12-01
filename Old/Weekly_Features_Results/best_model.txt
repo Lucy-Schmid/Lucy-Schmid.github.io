@@ -1,0 +1,1 @@
+Best overall model selected by mean expanding-window CV ROC-AUC: Markov\nBest feature-based model: XGBoost\nBest feature model CV ROC-AUC: 0.7234\nBest feature model parameters: {'xgbclassifier__learning_rate': 0.1, 'xgbclassifier__max_depth': 3, 'xgbclassifier__n_estimators': 100, 'xgbclassifier__subsample': 1.0}\nMarkov baseline best alpha: 0.01\n

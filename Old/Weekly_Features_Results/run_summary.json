@@ -1,0 +1,63 @@
+{
+  "best_overall_model_by_cv_roc_auc": "Markov",
+  "best_feature_model_by_cv_roc_auc": "XGBoost",
+  "best_feature_model_cv_roc_auc": 0.7233531746031746,
+  "best_overall_cv_roc_auc": 0.8618386243386243,
+  "markov_best_alpha": 0.01,
+  "low_cutoff_cny_per_tonne": 72866.66666666667,
+  "high_cutoff_cny_per_tonne": 174666.66666666657,
+  "train_rows": 291,
+  "test_rows": 73,
+  "train_period": [
+    "2019-11-21",
+    "2025-06-12"
+  ],
+  "test_target_period": [
+    "2025-06-19",
+    "2026-11-05"
+  ],
+  "features_used": [
+    "Current lithium carbonate price (CNY/t)",
+    "Price 1-week lag (CNY/t)",
+    "Price 2-week lag (CNY/t)",
+    "Price 3-week lag (CNY/t)",
+    "Price 4-week lag (CNY/t)",
+    "Price 8-week lag (CNY/t)",
+    "Price 13-week lag (CNY/t)",
+    "Price 26-week lag (CNY/t)",
+    "4-week moving average (CNY/t)",
+    "13-week moving average (CNY/t)",
+    "26-week moving average (CNY/t)",
+    "1-week price change (%)",
+    "4-week price change (%)",
+    "13-week price change (%)",
+    "26-week price change (%)",
+    "4-week rolling volatility (CNY/t)",
+    "13-week rolling volatility (CNY/t)",
+    "26-week rolling volatility (CNY/t)",
+    "Albemarle share price (USD/share)",
+    "SQM share price (USD/ADR)",
+    "Tesla share price (USD/share)",
+    "LME nickel price (USD/metric tonne)",
+    "LME copper price (USD/metric tonne)",
+    "LME cobalt settlement price (USD/metric tonne)",
+    "LME lithium hydroxide price (USD/metric tonne)",
+    "China GDP (100 million CNY, constant 2025 prices)",
+    "US GDP (USD billion, current prices)",
+    "CNY/USD exchange-rate series (source quote)",
+    "China industrial production index (prior year = 100)",
+    "US CPI (1982\u201384 = 100)",
+    "China pure EV sales (units)",
+    "China lithium-ion battery production (source units)",
+    "Japan lithium battery inventory (thousands)",
+    "China LFP power battery sales (thousand kWh)",
+    "Japan lithium battery shipments (thousands)",
+    "Japan lithium battery production (thousands)"
+  ],
+  "test_class_counts": {
+    "Low": 15,
+    "Medium": 55,
+    "High": 3
+  },
+  "note": "Best feature model is selected using training-only expanding-window CV ROC-AUC; holdout metrics are final evaluation. Per-class ROC-AUC is undefined where test lacks positive or negative examples."
+}

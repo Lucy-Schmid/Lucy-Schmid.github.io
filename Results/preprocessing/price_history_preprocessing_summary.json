@@ -1,0 +1,14 @@
+{
+  "source_rows": 209,
+  "price_history_start": "2009-06-01",
+  "price_history_end": "2026-10-01",
+  "historical_price_model_samples": 196,
+  "historical_price_model_features": 14,
+  "target_month_start": "2010-07-01",
+  "target_month_end": "2026-10-01",
+  "existing_fundamentals_samples": 88,
+  "existing_fundamentals_features": 18,
+  "output_file": "Data/Lithium_Price_History_Model_Ready_Dataset.csv",
+  "alignment": "Features at month t use only price information available through month t and predict the selected lithium carbonate price at month t+1.",
+  "missing_data": "Initial rows without sufficient lookback for all lag/rolling features are excluded; no synthetic observations or imputed historical prices are created."
+}

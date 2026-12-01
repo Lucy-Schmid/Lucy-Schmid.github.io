@@ -1,0 +1,10 @@
+{
+  "raw_weekly_observations": 391,
+  "model_ready_observations": 364,
+  "weekly_price_features": 18,
+  "monthly_fundamental_features": 18,
+  "total_predictors": 36,
+  "first_target_date": "2019-11-21",
+  "last_target_date": "2026-11-05",
+  "monthly_alignment": "A monthly observation labeled month M is available from the first day of M+1. This is a conservative one-month lag; exact release dates are not available in the master file."
+}
