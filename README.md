@@ -212,8 +212,6 @@ Science** at the University of Florida. Special thank you to Dr. Sumant Patankar
 
 ------------------------------------------------------------------------
 
-*Project status: analysis and model comparison in progress. Numerical results will be added after the notebook is run and final model
-
 ---
 ## About me
 Master's Student in Chemical Engineering interested in metals & mining. Contact: schmidlucy@ufl.edu
