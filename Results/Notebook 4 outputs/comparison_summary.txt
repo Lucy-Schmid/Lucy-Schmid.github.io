@@ -1,0 +1,13 @@
+MONTHLY VS. WEEKLY LITHIUM REGIME MODEL COMPARISON
+
+Notebook 2 = monthly fundamentals / next-month regime.
+Notebook 3 = weekly observations with monthly fundamentals / next-week regime.
+
+Best holdout-accuracy model by frequency:
+Monthly: Markov Chain achieved 72.2% holdout accuracy.
+Weekly: Markov Chain achieved 85.9% holdout accuracy.
+
+Interpretation caution:
+The forecast horizons, holdout periods, and sample sizes may differ. Treat score differences
+as descriptive rather than proof that one data frequency is inherently superior.
+Check balanced accuracy and macro F1 alongside accuracy, especially if regime counts are uneven.

@@ -1,0 +1,13 @@
+{
+    "notebook": "Notebook 3",
+    "run_time": "2026-12-02T01:28:14",
+    "forecast_frequency": "Weekly",
+    "forecast_horizon": "Next week",
+    "training_observations": 310,
+    "holdout_observations": 78,
+    "target_observation_start": "2025-05-22",
+    "target_observation_end": "2026-11-12",
+    "low_cutoff": 70800.0,
+    "high_cutoff": 158999.99999999988,
+    "selected_supervised_model": "Random Forest"
+}

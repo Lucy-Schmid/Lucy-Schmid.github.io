@@ -1,1 +1,2 @@
-Best overall model selected by mean expanding-window CV ROC-AUC: Gradient Boosting\nBest feature-based model: Gradient Boosting\nBest feature model CV ROC-AUC: 0.7000\nBest feature model parameters: {'gradientboostingclassifier__learning_rate': 0.1, 'gradientboostingclassifier__max_depth': 2, 'gradientboostingclassifier__n_estimators': 50}\nMarkov baseline best alpha: 0.01\n
+Selected supervised model: Logistic Regression
+CV balanced accuracy: 0.6000

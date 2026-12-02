@@ -1,1 +1,0 @@
-Best overall model selected by mean expanding-window CV ROC-AUC: Markov\nBest feature-based model: Logistic Regression\nBest feature model CV ROC-AUC: 0.6000\nBest feature model parameters: {'logisticregression__C': 0.1}\nMarkov baseline best alpha: 0.01\n

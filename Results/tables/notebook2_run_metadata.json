@@ -1,0 +1,15 @@
+{
+    "notebook": "Notebook 2",
+    "run_time": "2026-12-02T01:27:58",
+    "forecast_frequency": "Monthly",
+    "forecast_horizon": "Next month",
+    "training_observations": 70,
+    "holdout_observations": 18,
+    "forecast_origin_start": "2025-04-01",
+    "forecast_origin_end": "2026-09-01",
+    "target_start": "2025-05-01",
+    "target_end": "2026-10-01",
+    "low_cutoff": 72431.0,
+    "high_cutoff": 159124.99999999997,
+    "selected_supervised_model": "Logistic Regression"
+}
