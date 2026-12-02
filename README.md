@@ -52,7 +52,7 @@ What are the limitations of using monthly and weekly fundamentals to predict a v
 
 ## Data and Features
 
-The project uses a consolidated dataset containing lithium carbonate prices and external market, commodity, financial, battery-market, and macroeconomic indicators.
+The project uses a consolidated dataset containing lithium carbonate prices and external market, commodity, financial, battery-market, and macroeconomic indicators from LSEG (Refinitiv)
 
 The target variable is lithium carbonate price, expressed in Chinese yuan per metric tonne (CNY/t).
 
