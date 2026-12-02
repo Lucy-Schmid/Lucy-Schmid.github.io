@@ -184,77 +184,26 @@ The relative performance of individual algorithms.
 
 The goal is to determine whether weekly market information provides a meaningful improvement over monthly fundamentals when classifying future lithium carbonate price regimes.
 
-## Repository Contents
-
-Repository structure:
-
-Lucy-Schmid.github.io/
-│
-├── Data/
-│   └── lithium_consolidated_monthly.csv
-│
-├── Results/
-│   ├── figures/
-│   └── tables/
-│
-├── notebooks/
-│   ├── Cleaning and Prep/
-│   │   ├── 01_Data_Cleaning_and_Exploration.ipynb
-│   │   └── 02_Correlation_and_Feature_Selection.ipynb
-│   │
-│   └── Modelling and Comparison/
-│       ├── 03_Univariate_Forecasting.ipynb
-│       ├── 04_Multivariate_Forecasting.ipynb
-│       └── 05_Model_Comparison_and_Uncertainty.ipynb
-│
-├── src/
-│   ├── features.py
-│   └── utils/
-│       └── logger.py
-│
-├── README.md
-└── requirements.txt
-
-
-## How to Run
-
-1.  Clone or download this repository.
-
-2.  Install Python and Jupyter Notebook or JupyterLab.
-
-3.  Install the required packages:
-
-    ``` bash
-    pip install numpy pandas matplotlib scikit-learn jupyter
-    ```
-
-4.  Place the CSV dataset in the location expected by the notebook.
-
-5.  Open
-    `Lithium_Carbonate_Forecasting.ipynb`.
-
-6.  Run the notebook from top to bottom.
-
-## Evaluation
-
-Regression models are evaluated on the held-out test period using:
-
--   Root Mean Squared Error (RMSE)
--   Mean Absolute Error (MAE)
--   Coefficient of determination (R²)
-
-Classification is evaluated using accuracy, precision, recall, F1-score, and a confusion matrix. Model performance should be compared using held-out chronological observations rather than training performance alone.
 
 ## Limitations
 
--   The complete-case modeling dataset is relatively small, which can make model rankings and uncertainty estimates unstable.
--   The lithium carbonate price series combines source segments; changes in data source may introduce differences in price levels.
--   Some market indicators may not have been publicly available at the exact forecast date because of reporting or publication delays.
--   Monthly market observations can be serially dependent, so random train/test splitting would risk information leakage.
--   Low, medium, and high categories are relative to the training-period price distribution, not fixed industry price thresholds.
--   Gaussian Process intervals depend on the selected kernel and modeling assumptions. Historical error bands assume past forecast errors are informative about future errors.
+Several limitations should be considered when interpreting the results:
 
-Results should be interpreted as model-based estimates rather than definitive predictions of lithium market prices.
+Limited observations: The monthly dataset contains relatively few observations, which can affect model stability and the reliability of performance comparisons.
+
+Repeated weekly predictors: Monthly market fundamentals are repeated across multiple weekly observations. Therefore, the weekly model does not represent a fully independent set of weekly economic indicators.
+
+Publication delays: Some economic and market indicators may not have been publicly available at the exact time of the forecast. Aligning observations by month does not necessarily guarantee real-time data availability.
+
+Market volatility: Unexpected events, including geopolitical disruptions, supply constraints, and changes in battery demand, can influence lithium prices in ways that historical market indicators cannot fully capture.
+
+Relative price regimes: Low, Medium, and High categories are defined relative to the training-period price distribution rather than fixed industry price thresholds.
+
+Model generalization: Performance on a limited historical test period may not represent how models perform under future market conditions.
+
+Frequency comparison: Monthly and weekly models have different observation counts and forecast horizons, which should be considered when interpreting differences in performance.
+
+Results should be interpreted as model-based estimates of price regime classification rather than definitive predictions of future lithium market behavior.
 
 ## Acknowledgments
 
