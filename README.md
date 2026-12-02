@@ -8,7 +8,7 @@ Chemical Engineering, University of Florida
 
 Lithium prices historically have gone through periods of ups and downs. The main drivers behind this volatility include global economic conditions, commoditiy prices, GDP, currency exchange rates, EV demand, mine supply, and unpredictable phenomena such as pandemics and wars. This market dynamic poses serious challenges for battery manufacturers and smaller miners as lower prices make it harder to survive due to lower profit margins. Accurate price forecasting can aid in hedging, pricing decisions, and production planning.
 
-This project compares various machine learning methods to determine the optimal approach for lithium carbonate price prediction.
+This project compares various machine learning methods to determine the optimal approach for lithium carbonate price prediction. It investigates whether external market and macroeconomic fundamentals can be used to classify future lithium carbonate prices into low, medium, and high price regimes. It also examines whether using monthly or weekly observations produces better classification performance.
 
 ## Project Overview
 
@@ -16,94 +16,173 @@ This project investigates whether monthly market indicators can be used to forec
 
 The analysis combines historical lithium carbonate prices with selectedmarket and macroeconomic indicators. The primary objective is to compare regression models for one-month-ahead price forecasting and evaluate the uncertainty associated with those forecasts.
 
-A supplementary classification task groups forecast prices into **low**, **medium**, and **high** regimes based on the price distribution in the training data.
+The primary objective of this project is to compare monthly and weekly machine learning models for predicting lithium carbonate price regimes in China.
+
+Rather than forecasting an exact future price, the project treats price prediction as a classification problem. Future lithium carbonate prices are categorized into three regimes:
+
+Low: Prices below the lower training-period threshold.
+
+Medium: Prices between the lower and upper thresholds.
+
+High: Prices above the upper training-period threshold.
+
+The thresholds are determined using the 33rd and 67th percentiles of the training-period price distribution. This ensures that future test observations are not used to establish the classification boundaries.
+
+Two modeling approaches are developed:
+
+Monthly fundamentals model: Uses monthly market and macroeconomic indicators to predict the following month's lithium carbonate price regime.
+
+Weekly fundamentals model: Uses weekly lithium carbonate price observations and monthly market fundamentals to predict the following week's price regime.
+
+The central research question is whether increasing the observation frequency from monthly to weekly improves the ability of machine learning models to identify changes in lithium carbonate price regimes.
 
 ## Research Questions
 
-1. Can historical lithium carbonate prices and broader market indicators help predict future lithium carbonate prices at 1-, 3-, 6-, and 12-month forecasting horizons?
-2. How do univariate and multivariate forecasting models compare in their ability to predict lithium carbonate prices on unseen data?
-3. How does reducing predictor complexity and tuning model hyperparameters using time-series cross-validation affect forecasting performance and model generalization?
-4. How can forecast uncertainty be estimated using historical prediction errors and approximate prediction intervals?
-5. Can the next month's lithium carbonate price be classified into a low, medium, or high price regime using historical price information?
+Can external market and macroeconomic indicators predict future lithium carbonate price regimes?
+
+How does the classification performance of monthly and weekly models compare?
+
+Which machine learning algorithms perform best when predicting low, medium, and high lithium price regimes?
+
+Which market and economic indicators contribute most to model predictions?
+
+What are the limitations of using monthly and weekly fundamentals to predict a volatile commodity market?
+
+
 
 ## Data and Features
 
-The consolidated dataset contains monthly observations of lithium carbonate prices and related commodity, financial, battery-market, and macroeconomic indicators. The forecasting workflow uses the selected Chinese lithium carbonate spot price as the target variable:
+The project uses a consolidated dataset containing lithium carbonate prices and external market, commodity, financial, battery-market, and macroeconomic indicators.
 
-Target: Selected lithium carbonate price (CNY/t).
+The target variable is lithium carbonate price, expressed in Chinese yuan per metric tonne (CNY/t).
 
-The univariate models use historical lithium carbonate prices as their only predictors, incorporating the previous 12 months of price observations.
-The consolidated dataset contains monthly observations. The current modeling workflow uses:
+# Predictor Variables
 
--   Current selected lithium carbonate price
--   Lithium hydroxide prices
--   LME copper prices
--   Updated LME cobalt cash prices
--   LME nickel prices
--   Tesla, Albemarle and SQM share prices
--   CNY/USD exchange rate
--   China and U.S. macroeconomic indicators
--   Electric vehicle and battery-market indicators
--   Japanese battery production, shipments, and inventory indicators
--   Other available commodity and lithium-market indicators
+The models use external market and economic indicators, including:
 
-The multivariate predictor selection requires at least 60 non-missing monthly observations for each base predictor. The three shorter-history Japanese battery series for inventory, shipments, and production are excluded because they duplicate their corresponding longer-history series over their overlapping observations. The longer-history versions are retained.
+Lithium hydroxide prices
 
-The Japanese lithium carbonate import-price index is evaluated separately as an optional additional predictor. This series is an import-price index (2020 = 100), rather than an absolute spot price in CNY/t.
+LME copper prices
 
-To reduce model complexity and potential overfitting, the multivariate models use three months of historical lagged values for the target and explanatory variables. The univariate models retain 12 months of historical target-price lags.
+LME cobalt prices
 
-Information available in previous months is used to predict future lithium carbonate prices. Missing predictor values are handled through median imputation within the model pipelines, with imputation fitted using training data only. Missing target observations are not imputed.
+LME nickel prices
 
-The dataset is divided chronologically into training and testing periods, preserving the time order of observations. The final test period is reserved for evaluating model performance on unseen data.
+Tesla, Albemarle, and SQM share prices
 
+CNY/USD exchange rate
 
-Information from month *t* is used to predict the lithium carbonate price in month *t + 1*. Rows with missing values in the selected predictors or next-month target are excluded rather than automatically interpolated. Consequently, the modeling sample is smaller than the original consolidated dataset.
+Chinese and U.S. macroeconomic indicators
+
+Electric vehicle and battery-market indicators
+
+Japanese battery production, shipments, and inventory indicators
+
+Other available commodity and lithium-market indicators
+
+The project focuses on external fundamentals rather than using historical lithium carbonate prices as predictive features.
+
+# Monthly Dataset
+
+The monthly dataset contains monthly observations of lithium carbonate prices and selected external market indicators.
+
+Monthly predictors are used to classify the following month's lithium carbonate price regime.
+
+# Weekly Dataset
+
+The weekly dataset combines weekly lithium carbonate price observations with monthly external market indicators.
+
+The monthly fundamentals are aligned with weekly observations and used to predict the following week's lithium carbonate price regime.
+
+Because the underlying market fundamentals are primarily monthly, some predictor values are repeated across multiple weekly observations.
 
 ## Methods
 
-### Data preparation and feature engineering
+# 1. Data Cleaning and Processing
 
-The monthly dataset is cleaned and prepared by identifying the selected lithium carbonate price as the forecasting target, removing duplicate target representations and faulty cobalt data, and selecting numeric explanatory variables.
+The first notebook consolidates and prepares the original datasets for modeling.
 
-Predictors are screened based on historical data availability, requiring at least 60 non-missing monthly observations. Duplicate Japanese battery indicators are consolidated by retaining the longer-history series.
+The processing workflow includes:
 
-Lagged features are generated to capture historical price and market relationships. The univariate models use 12 months of historical target-price observations, while the multivariate models use three months of historical target-price and explanatory-variable observations.
+Cleaning and standardizing date columns.
 
-### Model development and comparison
+Identifying and removing duplicate or unsuitable variables.
 
-Several algorithms are evaluated:
+Selecting relevant numeric market and macroeconomic predictors.
 
-- Linear Regression
-- K-Nearest Neighbors (KNN)
-- Support Vector Regression (SVR)
-- Random Forest Regression
-- Gradient Boosting Regression
-- Gaussian Process Regression (GPR)
+Aligning predictor observations with future lithium carbonate prices.
 
-To reduce overfitting, model complexity is constrained through hyperparameter settings, including tree depth, minimum leaf size, number of neighbors, and learning rate. Hyperparameters are tuned using chronological time-series cross-validation within the training data.
+Creating separate monthly and weekly model-ready datasets.
 
-Univariate and multivariate models are evaluated at 1-, 3-, 6-, and 12-month forecasting horizons.
+Removing observations with missing target values.
 
-### Model evaluation
+The resulting datasets are structured for chronological machine learning analysis.
 
-Model performance is evaluated using:
+# 2. Price Regime Classification
 
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- Coefficient of Determination (R²)
+Continuous lithium carbonate prices are converted into three categorical regimes: Low, Medium, and High.
 
-The models are evaluated on a final chronological test set that is not used during hyperparameter selection.
+The 33rd and 67th percentile thresholds are calculated using training-period prices only. The same thresholds are then applied to the test period.
 
-### Forecast uncertainty
+This approach prevents information from future observations from influencing the definition of the price regimes.
 
-Forecast uncertainty is estimated using historical model residuals to construct approximate prediction intervals. Empirical interval coverage is compared with the nominal 95% target to assess how well the intervals capture actual prices.
+# 3. Model Selection
 
-### Price regime classification
+The monthly and weekly datasets are evaluated using supervised classification algorithms.
 
-The next-month lithium carbonate price is also classified into low, medium, and high price regimes. The categories are defined using the 33rd and 67th percentiles of the training-period price distribution to avoid using future test information when establishing the thresholds.
+The modeling workflow includes algorithms such as:
 
-Logistic Regression and Random Forest classifiers are evaluated using accuracy, macro F1-score, classification reports, and confusion matrices.
+Logistic Regression
+
+Random Forest
+
+Gradient Boosting
+
+XGBoost
+
+The models are trained to predict the next observation's lithium carbonate price regime using the available external fundamentals.
+
+# 4. Model Tuning and Validation
+
+The data is divided chronologically into training and testing periods, preserving the time order of observations.
+
+Hyperparameters are evaluated using time-series cross-validation within the training data. This allows models to be compared while respecting the sequential nature of the dataset.
+
+The final test period is reserved for evaluating model performance on unseen observations.
+
+# 5. Model Evaluation
+
+Model performance is evaluated using several classification metrics:
+
+Accuracy: Percentage of observations assigned to the correct price regime.
+
+Balanced Accuracy: Average recall across the Low, Medium, and High classes.
+
+Precision: How often predictions for a particular regime are correct.
+
+Recall: How effectively the model identifies observations belonging to each regime.
+
+Macro F1-score: Combines precision and recall while giving equal weight to each class.
+
+ROC-AUC: Measures the model's ability to distinguish between price regimes across classification thresholds.
+
+Confusion matrices and ROC curves are also used to examine classification performance.
+
+# 6. Monthly and Weekly Comparison
+
+The final notebook compares the results of the monthly and weekly models.
+
+The comparison examines:
+
+Classification performance across evaluation metrics.
+
+Differences in model performance between observation frequencies.
+
+ROC curves and AUC values.
+
+The relative performance of individual algorithms.
+
+The goal is to determine whether weekly market information provides a meaningful improvement over monthly fundamentals when classifying future lithium carbonate price regimes.
 
 ## Repository Contents
 
