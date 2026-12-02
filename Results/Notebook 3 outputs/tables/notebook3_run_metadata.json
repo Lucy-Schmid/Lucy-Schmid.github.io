@@ -1,6 +1,6 @@
 {
     "notebook": "Notebook 3",
-    "run_time": "2026-12-02T01:28:14",
+    "run_time": "2026-12-02T10:25:40",
     "forecast_frequency": "Weekly",
     "forecast_horizon": "Next week",
     "training_observations": 310,

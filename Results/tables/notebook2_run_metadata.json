@@ -1,6 +1,6 @@
 {
     "notebook": "Notebook 2",
-    "run_time": "2026-12-02T01:27:58",
+    "run_time": "2026-12-02T10:25:27",
     "forecast_frequency": "Monthly",
     "forecast_horizon": "Next month",
     "training_observations": 70,
@@ -11,5 +11,5 @@
     "target_end": "2026-10-01",
     "low_cutoff": 72431.0,
     "high_cutoff": 159124.99999999997,
-    "selected_supervised_model": "Logistic Regression"
+    "selected_supervised_model": "Random Forest"
 }

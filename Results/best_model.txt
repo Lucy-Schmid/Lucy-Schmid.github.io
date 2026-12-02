@@ -1,2 +1,2 @@
-Selected supervised model: Logistic Regression
+Selected supervised model: Random Forest
 CV balanced accuracy: 0.6000

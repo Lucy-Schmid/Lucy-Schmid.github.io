@@ -1,5 +1,0 @@
-Selected supervised model: Random Forest
-Training-only CV ROC-AUC: 0.600000
-Low/Medium cutoff: 70800.000000 CNY/t
-Medium/High cutoff: 159000.000000 CNY/t
-Markov alpha: 0.1
